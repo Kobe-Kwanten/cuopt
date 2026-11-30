@@ -299,6 +299,8 @@ FetchContent_Declare(
         GIT_REPOSITORY "https://github.com/scipopt/papilo.git"
         GIT_TAG "815a2cc77597d9a07d6d6aadf0ba23fb52ae5117"
         GIT_PROGRESS TRUE
+        PATCH_COMMAND "${CMAKE_COMMAND}" "-DPAPILO_SOURCE_DIR=<SOURCE_DIR>"
+                      -P "${CMAKE_CURRENT_SOURCE_DIR}/patches/apply_papilo_patch.cmake"
         EXCLUDE_FROM_ALL
         SYSTEM
 )
