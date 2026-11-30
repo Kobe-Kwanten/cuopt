@@ -23,6 +23,7 @@ build_args=(
     --platform "${platform}"
     --tag "${IMAGE}"
     --build-arg "CUDA_ENV=${cuda_env}"
+    --build-arg "MAMBA_CACHE_KEY=${MAMBA_CACHE_KEY:-default}"
     --build-arg "CUDA_DEVEL_IMAGE=${cuda_devel_image}"
     --build-arg "CUDA_RUNTIME_IMAGE=${cuda_runtime_image}"
     --build-arg "PARALLEL_LEVEL=${parallel_level}"
