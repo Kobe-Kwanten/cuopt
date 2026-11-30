@@ -1391,6 +1391,14 @@ install(DIRECTORY include/cuopt/utilities/
         COMPONENT client-dev
 )
 
+# routing_structures.hpp uses the assertion helpers from this shared internal
+# header. The header includes it as <utilities/macros.cuh>, so retain that
+# path under the install include root for downstream C++ consumers.
+install(FILES src/utilities/macros.cuh
+        DESTINATION include/utilities
+        COMPONENT client-dev
+)
+
 install(DIRECTORY include/cuopt/grpc/
         DESTINATION ${_INCLUDE_DEST}/grpc
         COMPONENT client-dev
