@@ -10,9 +10,9 @@
 # major and minor release.
 # For CUDA 12.9, pass both CUDA_DEVEL_IMAGE/CUDA_RUNTIME_IMAGE and CUDA_ENV=129.
 
-ARG CUDA_DEVEL_IMAGE=nvidia/cuda:13.3.0-devel-ubuntu24.04
-ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:13.3.0-runtime-ubuntu24.04
-ARG CUDA_ENV=133
+ARG CUDA_DEVEL_IMAGE=nvidia/cuda:13.4.3-devel-ubuntu24.04
+ARG CUDA_RUNTIME_IMAGE=nvidia/cuda:13.4.3-runtime-ubuntu24.04
+ARG CUDA_ENV=134
 
 FROM mambaorg/micromamba:2.4.0 AS micromamba
 

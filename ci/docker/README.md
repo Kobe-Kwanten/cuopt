@@ -64,7 +64,7 @@ IMAGE=docker.io/<dockerhub-user>/cuopt:break-load-windows \
   ./ci/docker/build_source_image.sh
 ```
 
-The default uses CUDA 13.3. The remote NVIDIA driver must support that CUDA
+The default uses CUDA 13.4. The remote NVIDIA driver must support that CUDA
 runtime. To target CUDA 12.9 instead, select its matching conda environment
 and both CUDA base images:
 
