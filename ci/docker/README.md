@@ -64,7 +64,7 @@ IMAGE=docker.io/<dockerhub-user>/cuopt:break-load-windows \
   ./ci/docker/build_source_image.sh
 ```
 
-The default uses CUDA 13.3. The remote NVIDIA driver must support that CUDA
+The default uses CUDA 13.4. The remote NVIDIA driver must support that CUDA
 runtime. To target CUDA 12.9 instead, select its matching conda environment
 and both CUDA base images:
 
@@ -123,3 +123,12 @@ server (`legacy`):
 
 CI runs this for both variants after the multiarch manifests are published
 (see `.github/workflows/test_images.yaml` job `smoke`).
+
+If micromamba reports a write failure while extracting a package, check the
+free space and inodes printed for the builder filesystems. If the builder has
+room, retry with a fresh package cache while keeping the CMake and compiler
+caches:
+
+```bash
+IMAGE=cuopt:source MAMBA_CACHE_KEY=retry-1 bash ci/docker/build_source_image.sh
+```
